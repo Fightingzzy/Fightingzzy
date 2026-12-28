@@ -15,8 +15,8 @@ I'm a second-year master's student at **South China University of Technology**. 
 I contributed a random projection tree partitioner to VSAG. It bounds shard sizes to help balance the workload across parallel index builds.
 
 - [#3026](https://github.com/antgroup/vsag/pull/3026)　<!-- pr:3026 -->🟣 Merged<!-- end:3026 -->　Random projection tree · 随机投影树分区
-- [#3516](https://github.com/antgroup/vsag/pull/3516)　<!-- pr:3516 -->🟡 Draft<!-- end:3516 -->　Balanced k-means · 均衡聚类分区
+- [#3516](https://github.com/antgroup/vsag/pull/3516)　<!-- pr:3516 -->🟢 Open<!-- end:3516 -->　Balanced k-means · 均衡聚类分区
 
 [分区算法图解 · Visual walkthrough →](notes/partition.md)　 /　 [全部贡献 · All PRs →](https://github.com/antgroup/vsag/pulls?q=is%3Apr+author%3AFightingzzy)
 
-<!-- snake -->
+![Contribution snake · 贡献记录](assets/activity.svg)
