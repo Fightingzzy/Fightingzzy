@@ -2,7 +2,7 @@
 
 # Fightingzzy · 向量检索与推荐系统
 
-**求职方向 · Search, Ads & Recommendation Algorithms**  
+**求职方向 · Search, Ads & Recommendation Algorithms**<br>
 [VSAG Contributor](https://github.com/antgroup/vsag/pulls?q=is%3Apr+author%3AFightingzzy) · Operations Research · C++
 
 我的研究背景是运筹学。我关注两个问题：如何把向量均匀分给不同节点，以及如何在有限的推荐位里兼顾相关性与多样性。
