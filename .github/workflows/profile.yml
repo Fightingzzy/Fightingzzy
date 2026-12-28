@@ -1,0 +1,53 @@
+name: Refresh profile
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 4 * * 1'
+permissions:
+  contents: read
+jobs:
+  snake:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: Platane/snk/svg-only@v3
+        with:
+          github_user_name: Fightingzzy
+          outputs: dist/activity.svg
+      - uses: actions/upload-artifact@v4
+        with:
+          name: activity
+          path: dist/activity.svg
+          if-no-files-found: error
+  refresh:
+    needs: snake
+    if: always() && !cancelled()
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+      - uses: actions/download-artifact@v4
+        if: needs.snake.result == 'success'
+        with:
+          name: activity
+          path: assets
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          for id in 3026 3516; do
+            state=$(gh api "repos/antgroup/vsag/pulls/$id" --jq 'if .merged then "🟣 Merged" elif .state == "closed" then "⚪ Closed" elif .draft then "🟡 Draft" else "🟢 Open" end')
+            sed -i "s|<!-- pr:$id -->.*<!-- end:$id -->|<!-- pr:$id -->$state<!-- end:$id -->|" README.md
+          done
+          if test -s assets/activity.svg; then
+            sed -i 's|<!-- snake -->|![Contribution snake · 贡献记录](assets/activity.svg)|' README.md
+            git add assets/activity.svg
+          fi
+          git add README.md
+          git diff --cached --quiet && exit 0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Refresh VSAG status and activity'
+          git push
